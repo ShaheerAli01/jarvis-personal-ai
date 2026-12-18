@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JARVIS — Personal Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="particleField" aria-hidden="true"></canvas>
+  <div class="scan-line" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="briefing" aria-label="Open briefing">
+        <span class="brand-mark">J</span><span>JARVIS</span>
+      </button>
+      <nav>
+        <button class="nav-item active" data-view="briefing"><span>◫</span> Briefing</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> Tasks</button>
+        <button class="nav-item" data-view="career"><span>↗</span> Career</button>
+        <button class="nav-item" data-view="memory"><span>◉</span> Memory</button>
+        <button class="nav-item" data-view="approvals"><span>⌁</span> Approvals</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="microphoneButton" class="microphone-button" type="button" aria-pressed="false">
+          <span class="microphone-indicator"></span><span id="microphoneLabel">Microphone on</span>
+        </button>
+        <button id="pauseButton" class="pause-button"><span class="status-dot"></span><span id="pauseLabel">Autonomy active</span></button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="dateLabel"></p>
+          <h1 id="viewTitle">Good morning, Alex.</h1>
+        </div>
+        <div class="header-actions">
+          <button id="voiceHeader" class="icon-button" title="Voice capture" aria-label="Voice capture">◉</button>
+          <button id="exportButton" class="secondary-button">Export</button>
+        </div>
+      </header>
+
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <button id="voiceButton" class="voice-button" aria-label="Talk to JARVIS">
+    <span class="mic">●</span>
+  </button>
+
+  <dialog id="chatDialog">
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div><span class="status-dot"></span><strong>JARVIS</strong></div>
+        <button id="closeChat" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="message assistant">How can I help you?</div>
+      </div>
+      <div class="chat-listening" id="chatListening">Listening...</div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" autocomplete="off" placeholder="Ask or give JARVIS a task…" />
+        <button type="submit" class="send-button">Send</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
